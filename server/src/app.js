@@ -114,10 +114,13 @@ app.use((req, res) => {
 // Error handler
 app.use(errorHandler);
 
-const PORT = config.port;
-
-app.listen(PORT, () => {
-  console.log(`Server running in ${config.nodeEnv} mode on port ${PORT}`);
-});
-
+// Export for Vercel serverless
 export default app;
+
+// Only start server if not in Vercel environment
+if (process.env.VERCEL !== '1') {
+  const PORT = config.port;
+  app.listen(PORT, () => {
+    console.log(`Server running in ${config.nodeEnv} mode on port ${PORT}`);
+  });
+}
